@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật sách</title>
+</head>
+<body>
+<h2>Cập nhật sách</h2>
+<form action="#" th:action="@{/books/update}" th:object="${book}" method="post">
+    <label for="title">Tiêu đề:</label>
+    <input type="text" th:field="*{title}" id="title" required />
+
+    <label for="author">Tác giả:</label>
+    <input type="text" th:field="*{author}" id="author" required />
+
+    <label for="genre">Thể loại:</label>
+    <select th:field="*{genre}" id="genre" required>
+        <option value="Khoa học">Khoa học</option>
+        <option value="Tiểu thuyết">Tiểu thuyết</option>
+        <option value="Lịch sử">Lịch sử</option>
+        <option value="Thiếu nhi">Thiếu nhi</option>
+    </select>
+
+    <label for="year">Năm xuất bản:</label>
+    <input type="number" th:field="*{year}" id="year" required min="1900" max="2023" />
+
+    <label for="pages">Số trang:</label>
+    <input type="number" th:field="*{pages}" id="pages" required min="20" max="2000" />
+
+    <label for="publisher">Nhà xuất bản:</label>
+    <input type="text" th:field="*{publisher}" id="publisher" />
+
+    <button type="submit">Cập nhật sách</button>
+</form>
+</body>
+</html>

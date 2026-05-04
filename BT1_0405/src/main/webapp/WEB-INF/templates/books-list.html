@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="3">
+    <thead>
+    <tr>
+        <th> STT</th>
+        <th> Title</th>
+
+        <th> Author</th>
+
+        <th> Genre</th>
+        <th> Year</th>
+        <th> Pages</th>
+        <th> Publisher</th>
+        <th> Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b,stat:${books}">
+        <td th:text="${stat.index+1}"> </td>
+        <td th:text="${b.getTitle()}"></td>
+        <td  th:text="${b.getAuthor()}"> </td>
+        <td  th:text="${b.getGenre()}"> </td>
+        <td  th:text="${b.getYear()}"> </td>
+        <td  th:text="${b.getPages()}"> </td>
+        <td  th:text="${b.getPublisher()}"> </td>
+        <td>
+            <a th:href="@{/books/delete/{id}(id=${b.id})}" onclick="return confirm('Bạn có chắc chắn muốn xóa cuốn sách này?');"> delete</a>            <a> edit </a>
+        </td>
+
+
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
